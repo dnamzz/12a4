@@ -6,7 +6,356 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Website giới thiệu tập thể lớp 12A4 trường THPT Phúc Thọ">
     <title>Lớp 12A4 | THPT Phúc Thọ</title>
-    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #17324d;
+            background: #f5f8fc;
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            line-height: 1.65;
+        }
+
+        img,
+        video {
+            display: block;
+            max-width: 100%;
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 12px max(5vw, 20px);
+            background: #fff;
+            box-shadow: 0 2px 14px #17324d18;
+        }
+
+        .logo {
+            display: grid;
+            line-height: 1.2;
+            color: #1677c8;
+            font-weight: 800;
+        }
+
+        .logo span {
+            font-size: 1.5rem;
+        }
+
+        .logo small {
+            color: #60758b;
+            font-size: 0.65rem;
+            letter-spacing: 0.08em;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 8px 20px;
+        }
+
+        nav a {
+            color: #17324d;
+            font-size: 0.92rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: #1677c8;
+        }
+
+        .hero {
+            display: grid;
+            min-height: 68vh;
+            place-items: center;
+            padding: 80px 24px;
+            color: #fff;
+            text-align: center;
+            background: linear-gradient(135deg, #114e88, #39a5d6);
+        }
+
+        .hero-content {
+            max-width: 760px;
+        }
+
+        .welcome,
+        .section-title > p,
+        .teacher-label {
+            color: #38a0d4;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+        }
+
+        .hero .welcome {
+            color: #d7efff;
+        }
+
+        .hero h1 {
+            margin: 12px 0;
+            font-size: clamp(2.2rem, 7vw, 4.5rem);
+            line-height: 1.12;
+        }
+
+        .hero h1 span {
+            color: #b7e9ff;
+        }
+
+        .hero-text {
+            margin-bottom: 30px;
+            font-size: 1.15rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 999px;
+            color: #145487;
+            background: #fff;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .section,
+        .teacher-section,
+        .activities-section {
+            padding: 76px max(5vw, 20px);
+        }
+
+        .section-title,
+        .section-desc {
+            text-align: center;
+        }
+
+        .section-title h2 {
+            margin: 0 0 12px;
+            color: #173f63;
+            font-size: clamp(1.6rem, 4vw, 2.4rem);
+        }
+
+        .section-title > span {
+            display: block;
+            width: 56px;
+            height: 4px;
+            margin: auto;
+            border-radius: 4px;
+            background: #38a0d4;
+        }
+
+        .about-container,
+        .teacher-card {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: center;
+            gap: 40px;
+            max-width: 1100px;
+            margin: 42px auto 0;
+        }
+
+        .about-image img,
+        .teacher-card > img {
+            width: 100%;
+            border-radius: 18px;
+            object-fit: cover;
+            box-shadow: 0 12px 30px #17324d20;
+        }
+
+        .about-image img {
+            max-height: 460px;
+        }
+
+        .teacher-card > img {
+            max-height: 440px;
+        }
+
+        .stats,
+        .member-grid,
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 28px;
+        }
+
+        .stats > div,
+        .member-card,
+        .activity-card {
+            padding: 22px;
+            border: 1px solid #e1ebf3;
+            border-radius: 14px;
+            background: #fff;
+            text-align: center;
+        }
+
+        .stats strong,
+        .stats span {
+            display: block;
+        }
+
+        .stats strong {
+            color: #1677c8;
+            font-size: 1.3rem;
+        }
+
+        .teacher-section,
+        .activities-section {
+            background: #eaf4fb;
+        }
+
+        .teacher-info h3 {
+            color: #173f63;
+        }
+
+        .quote {
+            color: #1677c8;
+            font-weight: 700;
+        }
+
+        .section-desc {
+            margin: 24px auto;
+            color: #60758b;
+        }
+
+        .member-grid,
+        .activity-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            max-width: 1100px;
+            margin: 30px auto 0;
+        }
+
+        .member-icon,
+        .activity-icon {
+            font-size: 2rem;
+        }
+
+        .member-card h3,
+        .activity-card h3 {
+            color: #173f63;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            max-width: 1100px;
+            margin: 34px auto 0;
+        }
+
+        .gallery-item,
+        .memory-video-card {
+            overflow: hidden;
+            margin: 0;
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: 0 8px 24px #17324d14;
+        }
+
+        .gallery-item img,
+        .gallery-video {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            background: #dce8f1;
+        }
+
+        .gallery-item p,
+        .video-caption {
+            margin: 0;
+            padding: 12px 16px;
+            font-weight: 600;
+        }
+
+        .friendship-feature {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .gallery-video {
+            aspect-ratio: 16 / 10;
+            object-fit: contain;
+        }
+
+        .ending,
+        footer {
+            padding: 54px 24px;
+            color: #fff;
+            background: #173f63;
+            text-align: center;
+        }
+
+        .ending p {
+            max-width: 760px;
+            margin: 16px auto;
+        }
+
+        footer {
+            padding: 30px 24px;
+            background: #102f4b;
+        }
+
+        footer p {
+            margin: 6px;
+        }
+
+        .copyright {
+            margin-top: 20px;
+            color: #b9ccdc;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 760px) {
+            .header {
+                position: static;
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            nav {
+                justify-content: flex-start;
+            }
+
+            .about-container,
+            .teacher-card,
+            .friendship-feature {
+                grid-template-columns: 1fr;
+            }
+
+            .member-grid,
+            .activity-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 520px) {
+            .section,
+            .teacher-section,
+            .activities-section {
+                padding: 54px 18px;
+            }
+
+            .gallery,
+            .member-grid,
+            .activity-grid,
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 
 <body>
